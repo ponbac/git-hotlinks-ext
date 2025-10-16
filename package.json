@@ -53,19 +53,19 @@
 	"scripts": {
 		"build": "tsc -p .",
 		"watch": "tsc -w -p .",
-		"lint": "prettier --check .",
-		"format": "prettier --write .",
+		"lint": "biome check --write .",
+		"format": "biome format --write .",
 		"vscode:prepublish": "npm run build",
 		"package": "@vscode/vsce package",
 		"publish:vsce": "@vscode/vsce publish",
 		"publish:ovsx": "ovsx publish --pat $OVSX_TOKEN"
 	},
 	"devDependencies": {
+		"@biomejs/biome": "^2.2.6",
 		"@types/node": "24.8.0",
 		"@types/vscode": "1.105.0",
 		"@vscode/vsce": "3.6.2",
 		"ovsx": "0.10.6",
-		"prettier": "3.6.2",
 		"typescript": "5.9.3"
 	}
 }
