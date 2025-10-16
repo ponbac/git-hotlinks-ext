@@ -1,0 +1,71 @@
+{
+	"name": "git-checkout-link",
+	"displayName": "Git Checkout Link",
+	"description": "Open a repo and checkout a branch from a vscode:// URI",
+	"version": "0.0.1",
+	"publisher": "your-publisher-id",
+	"engines": {
+		"vscode": "^1.85.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"main": "./dist/extension.js",
+	"activationEvents": [
+		"onUri"
+	],
+	"contributes": {
+		"commands": [
+			{
+				"command": "git-checkout-link.checkoutUri",
+				"title": "Git Checkout Link: Handle URI"
+			},
+			{
+				"command": "git-checkout-link.checkoutInWorkspace",
+				"title": "Git Checkout Link: Checkout in Current Workspace"
+			}
+		],
+		"configuration": {
+			"title": "Git Checkout Link",
+			"properties": {
+				"gitCheckoutLink.confirmBeforeCheckout": {
+					"type": "boolean",
+					"default": true,
+					"description": "Ask for confirmation before running git fetch/checkout."
+				},
+				"gitCheckoutLink.pullAfterCheckout": {
+					"type": "boolean",
+					"default": false,
+					"description": "Run git pull --ff-only after checkout."
+				},
+				"gitCheckoutLink.submoduleUpdate": {
+					"type": "boolean",
+					"default": false,
+					"description": "Run git submodule update --init --recursive after checkout."
+				}
+			}
+		}
+	},
+	"extensionKind": [
+		"ui",
+		"workspace"
+	],
+	"scripts": {
+		"build": "tsc -p .",
+		"watch": "tsc -w -p .",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"vscode:prepublish": "npm run build",
+		"package": "@vscode/vsce package",
+		"publish:vsce": "@vscode/vsce publish",
+		"publish:ovsx": "ovsx publish --pat $OVSX_TOKEN"
+	},
+	"devDependencies": {
+		"@types/node": "24.8.0",
+		"@types/vscode": "1.105.0",
+		"@vscode/vsce": "3.6.2",
+		"ovsx": "0.10.6",
+		"prettier": "3.6.2",
+		"typescript": "5.9.3"
+	}
+}
